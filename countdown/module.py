@@ -4,6 +4,7 @@ from typing import List, Optional
 import dateutil.parser
 import dateutil.relativedelta
 
+import discord
 from discord.ext import commands
 
 from pie import check, i18n, logger, utils
@@ -48,14 +49,14 @@ class Countdown(commands.Cog):
         )
         embed.add_field(
             name=_(ctx, "Date"),
-            value=utils.time.format_datetime(countdown.countdown_date),
+            value=discord.utils.format_dt(countdown.countdown_date),
         )
         embed.add_field(
             name=_(ctx, "Remaining time"), value=self._get_remaining_time(countdown)
         )
         embed.add_field(
             name=_(ctx, "Created on"),
-            value=utils.time.format_datetime(countdown.origin_date),
+            value=discord.utils.format_dt(countdown.origin_date),
             inline=False,
         )
         embed.add_field(name=_(ctx, "URL"), value=countdown.permalink)
@@ -170,7 +171,7 @@ class Countdown(commands.Cog):
                 "Countdown '{name}' to **{date}** created. Remaining time is {time}.",
             ).format(
                 name=name,
-                date=utils.time.format_datetime(item.countdown_date),
+                date=discord.utils.format_dt(item.countdown_date),
                 time=self._get_remaining_time(item),
             )
         )

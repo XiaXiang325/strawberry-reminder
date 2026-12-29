@@ -114,7 +114,7 @@ class RemindModal(discord.ui.Modal):
 
         response: str = _(
             itx, "Reminder #{idx} created. It will be sent on **{date}**."
-        ).format(idx=item.idx, date=utils.time.format_datetime(item.remind_date))
+        ).format(idx=item.idx, date=discord.utils.format_dt(item.remind_date))
 
         await itx.user.send(response)
 
@@ -128,7 +128,7 @@ class RemindModal(discord.ui.Modal):
         embed = await get_reminder_embed(self.bot, itx, self.reminder)
         embed.add_field(
             name=_(itx, "New time"),
-            value=print_date,
+            value=discord.utils.format_dt(date),
             inline=False,
         )
 

@@ -286,7 +286,7 @@ class Reminder(commands.Cog):
             return
 
         created_for: str = _(itx, "Created {timestamp}").format(
-            timestamp=utils.time.format_datetime(item.origin_date)
+            timestamp=discord.utils.format_dt(item.origin_date)
         )
         if item.author_id != itx.user.id:
             item_author = itx.guild.get_member(item.author_id)
@@ -296,7 +296,7 @@ class Reminder(commands.Cog):
         else:
             created_for += " " + _(itx, "by you")
         scheduled_for: str = _(itx, "Scheduled for **{timestamp}**").format(
-            timestamp=utils.time.format_datetime(item.remind_date)
+            timestamp=discord.utils.format_dt(item.remind_date)
         )
         if item.recipient_id != itx.user.id:
             item_recipient = itx.guild.get_member(item.recipient_id)

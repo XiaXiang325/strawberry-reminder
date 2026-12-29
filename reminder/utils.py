@@ -40,7 +40,7 @@ async def get_reminder_embed(
 
     embed.add_field(
         name=_(itx, "Remind date"),
-        value=utils.time.format_datetime(timestamp=query.remind_date),
+        value=discord.utils.format_dt(query.remind_date),
         inline=False,
     )
 
